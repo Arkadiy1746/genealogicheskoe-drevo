@@ -69,7 +69,6 @@
             <h1 class="splash-title">Генеалогическое древо</h1>
             <p class="splash-subtitle">Нажмите, чтобы открыть</p>
         </div>
-    </div>
 
     <!-- Main Content -->
     <div id="main" class="main hidden">
@@ -84,73 +83,101 @@
                 <!-- Lines will be drawn by JS -->
             </svg>
 
-            <!-- Generation 1 -->
+            <!-- ===== GENERATION 1 ===== -->
             <div class="generation gen-1">
-                <div class="couple">
-                    <div class="person" id="albina">
-                        <div class="photo-wrapper">
-                            <img src="images/Альбина.jpg" alt="Альбина" class="photo">
+                <div class="gen-row two-families">
+                    <!-- Family 1: Albina + Stanislav -->
+                    <div class="family-block">
+                        <div class="couple">
+                            <div class="person" id="albina">
+                                <div class="photo-wrapper">
+                                    <img src="images/Альбина.jpg" alt="Альбина" class="photo">
+                                </div>
+                                <div class="name">Альбина</div>
+                            <div class="marriage-line"></div>
+                            <div class="person" id="stanislav">
+                                <div class="photo-wrapper">
+                                    <img src="images/Станислав.jpg" alt="Станислав" class="photo">
+                                </div>
+                                <div class="name">Станислав</div>
                         </div>
-                        <div class="name">Альбина</div>
-                        <div class="role">Мать</div>
-                    </div>
-                    <div class="marriage-line"></div>
-                    <div class="person" id="stanislav">
-                        <div class="photo-wrapper">
-                            <img src="images/Станислав.jpg" alt="Станислав" class="photo">
+
+                    <!-- Family 2: Svetlana + Vitaliy -->
+                    <div class="family-block">
+                        <div class="couple">
+                            <div class="person" id="svetlana">
+                                <div class="photo-wrapper">
+                                    <img src="images/Светлана.jpg" alt="Светлана" class="photo">
+                                </div>
+                                <div class="name">Светлана</div>
+                            <div class="marriage-line"></div>
+                            <div class="person" id="vitaliy">
+                                <div class="photo-wrapper">
+                                    <img src="images/Виталий.jpg" alt="Виталий" class="photo">
+                                </div>
+                                <div class="name">Виталий</div>
                         </div>
-                        <div class="name">Станислав</div>
-                        <div class="role">Отец</div>
-                    </div>
                 </div>
-            </div>
 
             <!-- Connector from Gen 1 to Gen 2 -->
             <div class="gen-connector" id="connector1"></div>
 
-            <!-- Generation 2 -->
+            <!-- ===== GENERATION 2 ===== -->
             <div class="generation gen-2">
-                <div class="couple">
-                    <div class="person" id="arkadiy">
+                <div class="gen-row three-groups">
+                    <!-- Diana (daughter of Albina & Stanislav) -->
+                    <div class="person" id="diana">
                         <div class="photo-wrapper">
-                            <img src="images/Аркадий.jpg" alt="Аркадий" class="photo">
+                            <img src="images/Диана.jpg" alt="Диана" class="photo">
                         </div>
-                        <div class="name">Аркадий</div>
-                        <div class="role">Сын</div>
-                    </div>
-                    <div class="marriage-line"></div>
-                    <div class="person" id="anastasia">
+                        <div class="name">Диана</div>
+                        <div class="role">Дочь</div>
+
+                    <!-- Arkadiy + Anastasia (married couple) -->
+                    <div class="family-block center-couple">
+                        <div class="couple">
+                            <div class="person" id="arkadiy">
+                                <div class="photo-wrapper">
+                                    <img src="images/Аркадий.jpg" alt="Аркадий" class="photo">
+                                </div>
+                                <div class="name">Аркадий</div>
+                            <div class="marriage-line"></div>
+                            <div class="person" id="anastasia">
+                                <div class="photo-wrapper">
+                                    <img src="images/Анастасия.jpg" alt="Анастасия" class="photo">
+                                </div>
+                                <div class="name">Анастасия</div>
+                        </div>
+
+                    <!-- Maria (daughter of Svetlana & Vitaliy) -->
+                    <div class="person" id="maria">
                         <div class="photo-wrapper">
-                            <img src="images/Анастасия.jpg" alt="Анастасия" class="photo">
+                            <img src="images/Мария.jpg" alt="Мария" class="photo">
                         </div>
-                        <div class="name">Анастасия</div>
-                        <div class="role">Сноха</div>
-                    </div>
+                        <div class="name">Мария</div>
+                        <div class="role">Дочь</div>
                 </div>
-            </div>
 
             <!-- Connector from Gen 2 to Gen 3 -->
             <div class="gen-connector" id="connector2"></div>
 
-            <!-- Generation 3 -->
+            <!-- ===== GENERATION 3 ===== -->
             <div class="generation gen-3">
-                <div class="siblings">
+                <div class="couple">
                     <div class="person" id="liya">
                         <div class="photo-wrapper">
                             <img src="images/Лия.jpg" alt="Лия" class="photo">
                         </div>
                         <div class="name">Лия</div>
                         <div class="role">Внучка</div>
-                    </div>
+                    <div class="marriage-line sibling-line"></div>
                     <div class="person" id="kira">
                         <div class="photo-wrapper">
                             <img src="images/Кира.jpg" alt="Кира" class="photo">
                         </div>
                         <div class="name">Кира</div>
                         <div class="role">Внучка</div>
-                    </div>
                 </div>
-            </div>
         </div>
 
         <footer class="footer">
@@ -161,4 +188,3 @@
     <script src="script.js"></script>
 </body>
 </html>
-

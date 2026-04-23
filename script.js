@@ -8,13 +8,12 @@ document.addEventListener('DOMContentLoaded', () => {
         splash.classList.add('fade-out');
         main.classList.remove('hidden');
         
-        // Draw connections after main is visible
         setTimeout(() => {
             drawConnections();
         }, 100);
     });
 
-    // Also auto-transition after animation completes (4.5 seconds)
+    // Auto-transition after animation completes (4.5 seconds)
     setTimeout(() => {
         if (!splash.classList.contains('fade-out')) {
             splash.classList.add('fade-out');
@@ -39,24 +38,37 @@ document.addEventListener('DOMContentLoaded', () => {
         // Get elements
         const albina = document.getElementById('albina');
         const stanislav = document.getElementById('stanislav');
+        const svetlana = document.getElementById('svetlana');
+        const vitaliy = document.getElementById('vitaliy');
+        const diana = document.getElementById('diana');
         const arkadiy = document.getElementById('arkadiy');
         const anastasia = document.getElementById('anastasia');
+        const maria = document.getElementById('maria');
         const liya = document.getElementById('liya');
         const kira = document.getElementById('kira');
 
-        // Draw parent-to-child connections
-        // Albina + Stanislav -> Arkadiy
-        drawParentToChild(svg, containerRect, [albina, stanislav], arkadiy, 0);
+        let delay = 0;
+
+        // Family 1: Albina + Stanislav -> Arkadiy
+        drawParentToChild(svg, containerRect, [albina, stanislav], arkadiy, delay++);
         
-        // Arkadiy + Anastasia -> Liya
-        drawParentToChild(svg, containerRect, [arkadiy, anastasia], liya, 1);
-        
-        // Arkadiy + Anastasia -> Kira
-        drawParentToChild(svg, containerRect, [arkadiy, anastasia], kira, 2);
+        // Family 1: Albina + Stanislav -> Diana
+        drawParentToChild(svg, containerRect, [albina, stanislav], diana, delay++);
+
+        // Family 2: Svetlana + Vitaliy -> Anastasia
+        drawParentToChild(svg, containerRect, [svetlana, vitaliy], anastasia, delay++);
+
+        // Family 2: Svetlana + Vitaliy -> Maria
+        drawParentToChild(svg, containerRect, [svetlana, vitaliy], maria, delay++);
+
+        // Couple: Arkadiy + Anastasia -> Liya
+        drawParentToChild(svg, containerRect, [arkadiy, anastasia], liya, delay++);
+
+        // Couple: Arkadiy + Anastasia -> Kira
+        drawParentToChild(svg, containerRect, [arkadiy, anastasia], kira, delay++);
     }
 
     function drawParentToChild(svg, containerRect, parents, child, index) {
-        // Calculate centers relative to container
         const p1Rect = parents[0].getBoundingClientRect();
         const p2Rect = parents[1].getBoundingClientRect();
         const cRect = child.getBoundingClientRect();
@@ -73,13 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const midX = (p1x + p2x) / 2;
         const midY = Math.max(p1y, p2y);
 
-        // Draw line from midpoint to child
+        // Vertical distance to child
+        const vGap = (cy - midY) / 2;
+
+        // Draw line: midpoint down -> horizontal -> up to child
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        const d = `M${midX},${midY} L${midX},${midY + 30} L${cx},${midY + 30} L${cx},${cy}`;
+        const d = `M${midX},${midY} L${midX},${midY + vGap} L${cx},${midY + vGap} L${cx},${cy}`;
         
         path.setAttribute('d', d);
         path.setAttribute('class', 'connection-line');
-        path.style.animationDelay = `${index * 0.3}s`;
+        path.style.animationDelay = `${index * 0.2}s`;
         svg.appendChild(path);
     }
 
@@ -94,4 +109,3 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 250);
     });
 });
-

@@ -181,13 +181,13 @@ body {
 /* Tree Container */
 .tree-container {
     position: relative;
-    max-width: 900px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 40px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
+    gap: 0;
 }
 
 .connections {
@@ -215,13 +215,47 @@ body {
     position: relative;
     z-index: 1;
     margin: 20px 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
-.couple, .siblings {
+/* Generation rows */
+.gen-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.gen-row.two-families {
+    gap: 60px;
+}
+
+.gen-row.three-groups {
+    gap: 30px;
+    align-items: center;
+}
+
+/* Family block */
+.family-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.family-block.center-couple {
+    flex: 1;
+    max-width: 300px;
+}
+
+.couple {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 15px;
 }
 
 /* Person Card */
@@ -229,13 +263,13 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-    padding: 20px;
+    gap: 8px;
+    padding: 15px;
     background: white;
     border-radius: 20px;
     box-shadow: 0 8px 30px rgba(93, 64, 55, 0.12);
     transition: transform 0.3s, box-shadow 0.3s;
-    min-width: 160px;
+    min-width: 140px;
     opacity: 0;
     animation: fadeInScale 0.6s ease-out forwards;
 }
@@ -249,8 +283,8 @@ body {
 .person:nth-child(3) { animation-delay: 0.3s; }
 
 .photo-wrapper {
-    width: 110px;
-    height: 110px;
+    width: 100px;
+    height: 100px;
     border-radius: 50%;
     overflow: hidden;
     border: 4px solid var(--color-gold);
@@ -269,27 +303,15 @@ body {
     display: block;
 }
 
-.photo-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2.5rem;
-    font-family: var(--font-heading);
-    color: var(--color-trunk);
-    background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
-}
-
 .name {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-trunk);
 }
 
 .role {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     color: var(--color-muted);
     font-weight: 300;
     text-transform: uppercase;
@@ -298,11 +320,12 @@ body {
 
 /* Marriage line */
 .marriage-line {
-    width: 40px;
+    width: 30px;
     height: 3px;
     background: linear-gradient(90deg, var(--color-gold), #e6c35c);
     border-radius: 2px;
     position: relative;
+    flex-shrink: 0;
 }
 
 .marriage-line::before {
@@ -312,30 +335,26 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     color: #e53935;
-    font-size: 1rem;
+    font-size: 0.9rem;
     background: white;
-    padding: 0 4px;
+    padding: 0 3px;
     line-height: 1;
+}
+
+.sibling-line {
+    background: linear-gradient(90deg, #8d6e63, #a1887f);
+}
+
+.sibling-line::before {
+    content: "•";
+    color: var(--color-muted);
 }
 
 /* Gen connector (vertical space for lines) */
 .gen-connector {
     width: 2px;
-    height: 60px;
+    height: 50px;
     position: relative;
-}
-
-/* Gen labels */
-.gen-label {
-    position: absolute;
-    left: -80px;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 0.85rem;
-    color: var(--color-muted);
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
 /* Footer */
@@ -361,7 +380,7 @@ body {
 }
 
 /* Responsive */
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     .tree-svg {
         width: 220px;
         height: 275px;
@@ -375,28 +394,41 @@ body {
         font-size: 2rem;
     }
     
-    .couple, .siblings {
+    .gen-row.two-families {
         flex-direction: column;
-        gap: 15px;
+        gap: 30px;
+        align-items: center;
     }
     
-    .marriage-line {
-        width: 3px;
-        height: 30px;
+    .gen-row.three-groups {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+    
+    .family-block.center-couple {
+        max-width: 100%;
+    }
+    
+    .couple {
+        gap: 10px;
     }
     
     .person {
-        min-width: 140px;
-        padding: 15px;
+        min-width: 120px;
+        padding: 12px;
     }
     
     .photo-wrapper {
-        width: 90px;
-        height: 90px;
+        width: 80px;
+        height: 80px;
+    }
+    
+    .name {
+        font-size: 1rem;
     }
     
     .tree-container {
         padding: 20px 10px;
     }
 }
-
